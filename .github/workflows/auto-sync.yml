@@ -1,0 +1,22 @@
+name: Sync Fork
+
+on:
+  schedule:
+    # ეშვება ყოველ დღე, 00:00 UTC დროით (შეგიძლიათ შეცვალოთ)
+    - cron: '0 0 * * *'
+  workflow_dispatch: # საშუალებას გაძლევთ ხელითაც გაუშვათ
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync upstream changes
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          upstream_sync_repo: SAP-samples/abap-cheat-sheets
+          upstream_sync_branch: main
+          target_sync_branch: main
+          github_token: ${{ secrets.GITHUB_TOKEN }}

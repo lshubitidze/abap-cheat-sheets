@@ -2,8 +2,7 @@ name: Sync Fork
 
 on:
   schedule:
-    # ეშვება ყოველ დღე, 00:00 UTC დროით (შეგიძლიათ შეცვალოთ)
-    - cron: '0 0 * * *'
+    - cron: '0 0 1 * *'
   workflow_dispatch: # საშუალებას გაძლევთ ხელითაც გაუშვათ
 
 permissions:
